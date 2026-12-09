@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <AdistarRuntime Condition="'$(AdistarRuntime)' == ''">$(MSBuildThisFileDirectory)../Adistar/backend/Core/bin/Release/net10.0</AdistarRuntime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Adistar.Catalog">
+      <HintPath>$(AdistarRuntime)/Adistar.Catalog.dll</HintPath>
+      <Private Condition="'$(MSBuildProjectName)' != 'Adistar.Preview.Tests'">false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckHostContract" BeforeTargets="ResolveReferences" Condition="!Exists('$(AdistarRuntime)/Adistar.Catalog.dll')">
+    <Error Text="Set AdistarRuntime to the directory containing a preview-plugin-compatible Adistar.Catalog.dll." />
+  </Target>
+</Project>
