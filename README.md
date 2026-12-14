@@ -1,10 +1,10 @@
-# Deezer previews for Adistar
+# Adistar Deezer Preview Plugin
 
 This optional plugin looks up an official preview by artist and song title after Adistar has exhausted the local and synchronized preview options. It uses Deezer search without a USDB account or plugin. Installing and enabling the plugin sends the selected artist and title to Deezer when a match is needed. Playback streams the short preview from Deezer's CDN.
 
 ## Install
 
-Download **adistar-preview-deezer-linux-x64.zip** or **adistar-preview-deezer-windows-x64.zip** from the [latest release](https://github.com/jerry-larsson/ultrastar-deezer-preview/releases/latest). Use a version of Adistar that supports standalone preview plugins. Close Adistar and extract the package so that the executable has a sibling folder at `plugins/preview-deezer/` containing `Adistar.Preview.Deezer.dll`. Restart the game and enable **Settings → Plugins and sources → Search for previews online**. To remove the plugin, close the game and remove its folder.
+Download **adistar-deezer-preview-plugin-linux-x64.zip** or **adistar-deezer-preview-plugin-windows-x64.zip** from the [latest release](https://github.com/jerry-larsson/adistar-deezer-preview-plugin/releases/latest). Use a version of Adistar that supports standalone preview plugins. Close Adistar and extract the package so that the executable has a sibling folder at `plugins/preview-deezer/` containing `Adistar.Preview.Deezer.dll`. Restart the game and enable **Settings → Plugins and sources → Search for previews online**. To remove the plugin, close the game and remove its folder.
 
 ## Matching and cache
 

@@ -12,7 +12,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
-$repo = 'jerry-larsson/ultrastar-deezer-preview'
+$repo = 'jerry-larsson/adistar-deezer-preview-plugin'
 $publish = $PSCmdlet.ParameterSetName -eq 'Publish'
 $previousRuntime = $env:AdistarRuntime
 Push-Location $PSScriptRoot
@@ -34,7 +34,7 @@ try {
     }
 
     $files = foreach ($platform in 'windows-x64','linux-x64') {
-        $file = Get-Item -LiteralPath (Join-Path $Directory "adistar-preview-deezer-$platform.zip")
+        $file = Get-Item -LiteralPath (Join-Path $Directory "adistar-deezer-preview-plugin-$platform.zip")
         $zip = [IO.Compression.ZipFile]::OpenRead($file.FullName)
         try {
             $entry = $zip.GetEntry('preview-deezer/Adistar.Preview.Deezer.dll')
@@ -58,7 +58,7 @@ try {
     $checksums | Set-Content -LiteralPath $sums -Encoding ascii
     $assets = @($files.FullName) + $sums
     # Keep incomplete uploads private. Never overwrite an existing release.
-    gh release create $Tag -R $repo --target $head --draft --title "Deezer previews for Adistar $($Tag.Substring(1))" --notes-file $Notes @assets
+    gh release create $Tag -R $repo --target $head --draft --title "Adistar Deezer Preview Plugin $($Tag.Substring(1))" --notes-file $Notes @assets
     $draft = gh release view $Tag -R $repo --json assets,isDraft,targetCommitish | ConvertFrom-Json
     if (!$draft.isDraft -or $draft.targetCommitish -ne $head) { throw 'Unexpected release target.' }
     foreach ($path in $assets) {
